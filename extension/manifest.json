@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "HTW Moodle Conference Recorder",
+  "version": "1.4.0",
+  "description": "Join a scheduled HTW Moodle conference and save its tab video and audio to your computer.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "activeTab", "alarms", "declarativeNetRequestWithHostAccess",
+    "downloads", "offscreen", "power", "scripting", "storage",
+    "tabCapture", "unlimitedStorage", "webNavigation"
+  ],
+  "host_permissions": ["https://*.htw-berlin.de/*"],
+  "background": {"service_worker": "worker.js", "type": "module"},
+  "action": {"default_title": "HTW Moodle Conference Recorder", "default_popup": "setup.html"},
+  "options_page": "settings.html"
+}

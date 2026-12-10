@@ -1,0 +1,20 @@
+# Recordings and exports
+*.webm
+*.mp4
+*.m4a
+*.wav
+*.zip
+*.crx
+
+# Local credentials and signing files
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+
+# Browser and tool output
+node_modules/
+coverage/
+dist/
+*.log

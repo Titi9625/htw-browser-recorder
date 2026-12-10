@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTW Conference Recorder</title>
+<style>
+:root{color-scheme:light;font:14px/1.45 system-ui,sans-serif;color:#142d26;background:#f8faf8}
+body{margin:0;min-width:400px;width:400px}
+main{padding:18px}h1{font-size:20px;margin:0 0 10px}p{margin:6px 0 10px}
+form,label,.stack{display:grid;gap:6px}form,.stack{gap:11px}
+input,button{box-sizing:border-box;font:inherit;border:1px solid #a8bdb2;border-radius:7px;min-width:0;padding:7px 8px}
+input{width:100%;background:white;color:inherit}button{cursor:pointer;background:white;font-weight:600;color:#1b3d31}
+button.primary{color:white;background:#235e4a;border-color:#235e4a}button:disabled{opacity:.55;cursor:default}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions{display:flex;flex-wrap:wrap;gap:7px}
+#status{background:#e6f2ec;border-radius:7px;padding:8px;overflow-wrap:anywhere}
+#feedback{color:#783337;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}
+a{color:#235e4a}.note{font-size:12px;color:#425b51}details .stack{margin-top:8px}
+[hidden]{display:none!important}
+</style></head>
+<body><main>
+<h1>HTW Conference Recorder</h1>
+<p id="status" role="status">Loading…</p>
+<div id="open" hidden>
+  <p>Open a Moodle tab to use for the recording, then click this extension from that tab.</p>
+  <button id="open-moodle">Open Moodle tab</button>
+</div>
+<form id="schedule" hidden>
+  <label>Meeting link
+    <input id="url" type="url" required placeholder="https://moodle.htw-berlin.de/…" maxlength="2048">
+  </label>
+  <div class="cols">
+    <label>Start time <input id="start" type="datetime-local" required></label>
+    <label>Stop time <input id="end" type="datetime-local" required></label>
+  </div>
+  <p class="note">Uses your Windows time zone. Leave Chrome and this tab open after arming.</p>
+  <button id="arm" class="primary" type="submit">Schedule and arm</button>
+</form>
+<div id="resume" class="actions" hidden><button id="resume-button" class="primary">Record in this tab</button></div>
+<div id="running" class="actions" hidden>
+  <button id="continue" type="button">Continue recording</button>
+  <button id="stop" type="button">Stop and save</button>
+</div>
+<details id="sign-in">
+  <summary id="sign-in-label">Save Moodle sign-in once</summary>
+  <form id="credentials" class="stack" autocomplete="off">
+    <label>HTW username <input id="username" maxlength="200" autocomplete="off"></label>
+    <label>Moodle password <input id="password" type="password" maxlength="1024" autocomplete="new-password"></label>
+    <p class="note">The recorder can submit these for you if Moodle asks you to sign in. The details are encrypted in this Chrome profile.</p>
+    <div class="actions">
+      <button id="save-login" type="submit">Save sign-in</button>
+      <button id="forget-login" type="button" hidden>Forget sign-in</button>
+    </div>
+  </form>
+</details>
+<p id="feedback" role="status"></p>
+<button id="options" type="button">Recorder settings</button>
+</main><script type="module" src="setup.js"></script></body></html>

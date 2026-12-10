@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTW Conference Recorder</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #172e29; background: #f2f6f3; }
+    body { margin: 0; padding: 40px 20px; }
+    main { max-width: 650px; margin: auto; padding: 30px; border: 1px solid #cfddd5; border-radius: 14px; background: white; }
+    h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    p { margin: 8px 0 17px; }
+    form { display: grid; gap: 14px; margin-top: 20px; }
+    label { display: grid; gap: 5px; font-weight: 600; }
+    .dates { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 12px; }
+    input, button { font: inherit; padding: 9px 11px; border: 1px solid #98b3a7; border-radius: 7px; min-width: 0; }
+    button { cursor: pointer; font-weight: 600; background: white; color: #172e29; }
+    button.primary { background: #255d4b; color: white; border-color: #255d4b; }
+    button:hover { filter: brightness(.93); }
+    a { color: #235b4b; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    #status { padding: 13px; background: #e8f2ed; border-radius: 7px; overflow-wrap: anywhere; }
+    #hint, #feedback { color: #465b53; font-size: .92em; }
+    #feedback { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>HTW Conference Recorder</h1>
+  <p>Set the conference time. Open the BigBlueButton activity in your signed-in Moodle tab and click the recorder in the browser toolbar. The recorder will join shortly before the start.</p>
+  <p id="status" role="status">Waiting for setup.</p>
+  <form id="settings">
+    <label>Words in the notification (used when arming from the Moodle dashboard)
+      <input id="keyword" required maxlength="120" value="Career Service">
+    </label>
+    <div class="dates">
+      <label>Conference starts <input id="start" type="datetime-local" required></label>
+      <label>Stop recording at <input id="end" type="datetime-local" required></label>
+    </div>
+    <div id="hint">Times use your Windows time zone. While recording, click Continue recording to keep going until the host ends the meeting.</div>
+    <div class="actions">
+      <button type="submit" class="primary">Save schedule</button>
+      <button type="button" id="continue">Continue recording</button>
+      <button type="button" id="stop">Stop and save</button>
+      <button type="button" id="recover">Recover video</button>
+    </div>
+  </form>
+  <p>After a clip is saved, click the H icon from the open BigBlueButton tab to start a new clip there.</p>
+  <p><a href="https://moodle.htw-berlin.de/my/" target="_blank" rel="noopener">Open HTW Moodle</a></p>
+  <p id="feedback" role="status"></p>
+</main>
+<script src="settings.js"></script>
+</body>
+</html>
